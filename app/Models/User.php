@@ -119,4 +119,35 @@ class User {
         $this->db->bind(':parent_id', $parent_id);
         return $this->db->resultSet();
     }
+
+    public function getAllUsers() {
+        $this->db->query('SELECT * FROM users ORDER BY created_at DESC');
+        return $this->db->resultSet();
+    }
+
+    public function getUserById($id) {
+        $this->db->query('SELECT * FROM users WHERE user_id = :id');
+        $this->db->bind(':id', $id);
+        return $this->db->single();
+    }
+
+    public function updateUser($id, $username, $email, $role, $status) {
+        $this->db->query('UPDATE users SET username = :username, email = :email, role = :role, status = :status WHERE user_id = :id');
+        $this->db->bind(':username', $username);
+        $this->db->bind(':email', $email);
+        $this->db->bind(':role', $role);
+        $this->db->bind(':status', $status);
+        $this->db->bind(':id', $id);
+        return $this->db->execute();
+    }
+
+    public function createUser($username, $email, $password, $role, $status) {
+        $this->db->query('INSERT INTO users (username, email, password, role, status, created_at) VALUES (:username, :email, :password, :role, :status, NOW())');
+        $this->db->bind(':username', $username);
+        $this->db->bind(':email', $email);
+        $this->db->bind(':password', $password);
+        $this->db->bind(':role', $role);
+        $this->db->bind(':status', $status);
+        return $this->db->execute();
+    }
 }
