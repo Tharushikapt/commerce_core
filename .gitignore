@@ -1,0 +1,21 @@
+# Configuration files with sensitive data
+config/config.php
+
+# XAMPP uploads
+public/uploads/*
+!public/uploads/.gitkeep
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# PHP session files
+*.sess
+
+# Dependencies (if you add composer)
+vendor/
+composer.lock
